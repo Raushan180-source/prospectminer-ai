@@ -15,10 +15,12 @@ const bootstrap = async () => {
 
   // Create HTTP server and attach Socket.IO
   const httpServer = createServer(app);
+
   const io = new Server(httpServer, {
     cors: {
       origin: process.env.CLIENT_URL || "http://localhost:5173",
       methods: ["GET", "POST"],
+      credentials: true,
     },
   });
 
@@ -29,7 +31,9 @@ const bootstrap = async () => {
   startScrapeWorker();
 
   httpServer.listen(PORT, () => {
-    logger.info(`Server running on port ${PORT} in ${process.env.NODE_ENV} mode`);
+    logger.info(
+      `Server running on port ${PORT} in ${process.env.NODE_ENV} mode`
+    );
   });
 };
 
